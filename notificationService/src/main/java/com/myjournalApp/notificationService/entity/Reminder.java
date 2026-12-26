@@ -17,8 +17,9 @@ public class Reminder {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     private Long userId;
+
+    private Long journalId;
 
     @Column(nullable = false)
     private String message;
@@ -38,8 +39,8 @@ public class Reminder {
         // Default constructor for JPA
     }
 
-    public Reminder(Long userId, String message, LocalDateTime remindAt) {
-        this.userId = userId;
+    public Reminder(Long journalId, String message, LocalDateTime remindAt) {
+        this.journalId = journalId;
         this.message = message;
         this.remindAt = remindAt;
         this.status = ReminderStatus.PENDING;
@@ -71,6 +72,14 @@ public class Reminder {
 
     public String getFailureReason() {
         return failureReason;
+    }
+
+ public Long getJournalId() {
+        return journalId;
+    }
+
+    public void setJournalId(Long journalId) {
+        this.journalId = journalId;
     }
 
     public enum ReminderStatus {

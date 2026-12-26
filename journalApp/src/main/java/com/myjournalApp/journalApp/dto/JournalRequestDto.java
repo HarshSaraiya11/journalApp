@@ -1,4 +1,6 @@
 package com.myjournalApp.journalApp.dto;
+import java.time.LocalDateTime;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -13,6 +15,9 @@ public class JournalRequestDto {
 
     @NotBlank(message = "Content is required")
     private String content;
+
+    
+    private LocalDateTime remindAt;
 
     // public String getTitle() {
     //     return title;

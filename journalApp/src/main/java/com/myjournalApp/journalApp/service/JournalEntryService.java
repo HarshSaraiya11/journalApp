@@ -4,13 +4,14 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.myjournalApp.journalApp.client.NotificationClient;
 import com.myjournalApp.journalApp.dto.JournalRequestDto;
 import com.myjournalApp.journalApp.dto.JournalResponseDto;
+import com.myjournalApp.journalApp.dto.ReminderRequest;
+import com.myjournalApp.journalApp.dto.ReminderResponse;
 import com.myjournalApp.journalApp.entity.JournalEntry;
 import com.myjournalApp.journalApp.entity.User;
 import com.myjournalApp.journalApp.repository.JournalEntryRepository;
@@ -40,8 +41,14 @@ public class JournalEntryService {
         journalEntry.setcreateDate(now);
         journalEntry.setUsers(user);
         JournalEntry savedEntry = journalEntryRepository.save(journalEntry);
+        
+        ReminderResponse reminderResponse = null;
+        if(requestDto.getRemindAt() != null) {
+            ReminderRequest reminderRequest = new ReminderRequest(savedEntry.getId(), requestDto.getTitle(), requestDto.getRemindAt());
+            reminderResponse = notificationClient.createReminder(reminderRequest);
+        }
 
-        JournalResponseDto response = new JournalResponseDto(savedEntry.getTitle(), savedEntry.getContent());
+        JournalResponseDto response = new JournalResponseDto(savedEntry.getTitle(), savedEntry.getContent(), reminderResponse);
         return response;
     }
 
