@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.myjournalApp.journalApp.client.NotificationClient;
 import com.myjournalApp.journalApp.dto.JournalRequestDto;
 import com.myjournalApp.journalApp.dto.JournalResponseDto;
 import com.myjournalApp.journalApp.entity.JournalEntry;
@@ -19,11 +20,13 @@ public class JournalEntryService {
     
     
     private JournalEntryRepository journalEntryRepository;
-    private UserService userService;    
+    private UserService userService;
+    private NotificationClient notificationClient;    
 
-    public JournalEntryService(JournalEntryRepository journalEntryRepository, UserService userService) {
+    public JournalEntryService(JournalEntryRepository journalEntryRepository, UserService userService, NotificationClient notificationClient) {
         this.journalEntryRepository = journalEntryRepository;
         this.userService = userService;
+        this.notificationClient = notificationClient;
     }
 
     @Transactional
@@ -74,6 +77,11 @@ public class JournalEntryService {
         }else{
             throw new RuntimeException("Unauthorized");
         }
+    }
+
+
+    public void checkNotificationServiceConnection() {
+        notificationClient.checkConnection();
     }
 
 }

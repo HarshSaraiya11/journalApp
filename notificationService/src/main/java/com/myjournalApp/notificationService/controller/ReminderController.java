@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.myjournalApp.notificationService.service.ReminderService;
 
 @RestController
-@RequestMapping("/reminder")
+@RequestMapping("/reminders")
 public class ReminderController {
 
     private ReminderService reminderService;
