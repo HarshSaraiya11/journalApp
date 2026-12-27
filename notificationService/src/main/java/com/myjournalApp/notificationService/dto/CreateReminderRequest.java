@@ -1,5 +1,4 @@
 package com.myjournalApp.notificationService.dto;
-
 import java.time.LocalDateTime;
 
 import lombok.Data;
