@@ -87,8 +87,8 @@ public class JournalEntryService {
     }
 
 
-    public void checkNotificationServiceConnection() {
-        notificationClient.checkConnection();
-    }
+    // public void checkNotificationServiceConnection() {
+    //     notificationClient.checkConnection();
+    // }
 
 }

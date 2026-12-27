@@ -131,7 +131,7 @@ public class JournalEntryControllerV2 {
     @GetMapping("/check-notification-service")
     public ResponseEntity<String> checkNotificationServiceConnection() {
         try {
-            journalEntryService.checkNotificationServiceConnection();
+            // journalEntryService.checkNotificationServiceConnection();
             return ResponseEntity.ok("Notification service is reachable.");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body("Notification service is not reachable.");

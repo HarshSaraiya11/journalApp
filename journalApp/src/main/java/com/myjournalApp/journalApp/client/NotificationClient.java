@@ -1,13 +1,19 @@
 package com.myjournalApp.journalApp.client;
 
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestClient;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import com.myjournalApp.journalApp.dto.ReminderRequest;
 import com.myjournalApp.journalApp.dto.ReminderResponse;
 
-@Component
-public class NotificationClient {
+@FeignClient(name = "notification-service", url = "http://localhost:8081")
+public interface NotificationClient {
+
+    @PostMapping("/reminders/create")
+    ReminderResponse createReminder(@RequestBody ReminderRequest reminderRequest);
+
+    /* Commented for Spring Cloud OpenFeign implementation
 
     private final RestClient restClient;
 
@@ -29,6 +35,8 @@ public class NotificationClient {
                     .body(reminderRequest)
                     .retrieve().body(ReminderResponse.class);
     }
+                    
+    */
 
 }
 
